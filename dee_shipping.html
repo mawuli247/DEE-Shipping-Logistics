@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DEE Shipping & Logistics — Ghana</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1628; --navy-mid: #112240; --gold: #F5A623; --gold-light: #FFD580;
+    --white: #FFFFFF; --slate: #4A5568; --grey-bg: #F7F8FA; --border: #E2E8F0;
+    --success: #22C55E; --error: #EF4444; --info: #3B82F6; --warn: #F59E0B;
+    --font-display: 'Sora', sans-serif; --font-body: 'Inter', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--grey-bg); color: var(--navy); min-height: 100vh; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--white); letter-spacing: -0.5px; cursor:pointer; }
+  .logo span { color: var(--gold); }
+  .logo sup { font-size:0.55rem; color:rgba(255,255,255,0.45); font-weight:400; vertical-align:super; margin-left:2px; }
+  .nav-links { display: flex; gap: 4px; align-items:center; }
+  .nav-links button {
+    background: none; border: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+    color: rgba(255,255,255,0.65); padding: 8px 14px; border-radius: 6px; transition: all 0.2s;
+  }
+  .nav-links button:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+  .nav-links button.active { color: var(--gold); background: rgba(245,166,35,0.12); }
+  .nav-cta { background: var(--gold) !important; color: var(--navy) !important; font-weight: 700 !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .admin-btn { background: rgba(239,68,68,0.15) !important; color: #fca5a5 !important; font-size:0.78rem !important; position:relative; }
+  .admin-btn:hover { background: rgba(239,68,68,0.25) !important; }
+  .notif-badge {
+    position:absolute; top:4px; right:4px;
+    width:18px; height:18px; border-radius:50%;
+    background: var(--error); color: white;
+    font-size:0.62rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    animation: pulse-badge 2s infinite;
+  }
+  @keyframes pulse-badge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+  .notif-badge.hidden { display:none; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .hero {
+    background: var(--navy); padding: 90px 5% 80px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(245,166,35,0.18) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow {
+    display:inline-block; font-size:0.75rem; font-weight:600; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:20px;
+    padding:6px 14px; border:1px solid rgba(245,166,35,0.35); border-radius:20px;
+  }
+  .hero h1 {
+    font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.8rem); font-weight:800;
+    color:var(--white); line-height:1.1; letter-spacing:-1px; max-width:700px; margin:0 auto 20px;
+  }
+  .hero h1 em { font-style:normal; color:var(--gold); }
+  .hero p { font-size:1.05rem; color:rgba(255,255,255,0.65); max-width:480px; margin:0 auto 36px; line-height:1.6; }
+  .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--gold); color:var(--navy);
+    font-family:var(--font-body); font-weight:700; font-size:0.95rem;
+    border:none; border-radius:8px; padding:14px 28px; cursor:pointer; transition:all 0.2s;
+  }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-1px); }
+  .btn-outline {
+    background:transparent; color:var(--white);
+    font-family:var(--font-body); font-weight:600; font-size:0.95rem;
+    border:1.5px solid rgba(255,255,255,0.3); border-radius:8px;
+    padding:14px 28px; cursor:pointer; transition:all 0.2s;
+  }
+  .btn-outline:hover { border-color:var(--white); background:rgba(255,255,255,0.06); }
+
+  .stats-bar { display:flex; justify-content:center; background:var(--navy-mid); border-top:1px solid rgba(255,255,255,0.07); }
+  .stat { flex:1; max-width:220px; padding:28px 20px; text-align:center; border-right:1px solid rgba(255,255,255,0.07); }
+  .stat:last-child { border-right:none; }
+  .stat-num { font-family:var(--font-display); font-size:2rem; font-weight:800; color:var(--gold); }
+  .stat-label { font-size:0.78rem; color:rgba(255,255,255,0.45); margin-top:4px; }
+
+  .section { padding:72px 5%; }
+  .section-label { font-size:0.72rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+  .section h2 { font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; color:var(--navy); letter-spacing:-0.5px; margin-bottom:48px; }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .service-card { background:var(--white); border-radius:12px; padding:28px 24px; border:1px solid var(--border); transition:box-shadow 0.2s,transform 0.2s; }
+  .service-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.08); transform:translateY(-3px); }
+  .service-icon { width:48px; height:48px; border-radius:10px; background:rgba(245,166,35,0.12); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:16px; }
+  .service-card h3 { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:8px; }
+  .service-card p { font-size:0.85rem; color:var(--slate); line-height:1.5; }
+  .hiw { background:var(--navy); padding:72px 5%; }
+  .hiw .section-label { color:var(--gold); }
+  .hiw h2 { color:var(--white); margin-bottom:48px; }
+  .steps { display:flex; gap:0; flex-wrap:wrap; }
+  .step { flex:1; min-width:180px; padding:0 24px 0 0; position:relative; }
+  .step-num { font-family:var(--font-display); font-size:3rem; font-weight:800; color:rgba(245,166,35,0.2); line-height:1; margin-bottom:12px; }
+  .step h3 { font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--white); margin-bottom:8px; }
+  .step p { font-size:0.85rem; color:rgba(255,255,255,0.5); line-height:1.5; }
+  .step-arrow { position:absolute; right:0; top:16px; color:rgba(245,166,35,0.4); font-size:1.2rem; }
+  .step:last-child .step-arrow { display:none; }
+
+  /* ── REGISTER ── */
+  .form-page { background:var(--grey-bg); padding:56px 5%; }
+  .form-container { max-width:680px; margin:0 auto; }
+  .form-header { margin-bottom:36px; }
+  .form-header h2 { font-family:var(--font-display); font-size:2rem; font-weight:800; letter-spacing:-0.5px; }
+  .form-header p { color:var(--slate); font-size:0.9rem; margin-top:8px; }
+  .form-card { background:var(--white); border-radius:16px; border:1px solid var(--border); padding:36px; box-shadow:0 4px 24px rgba(0,0,0,0.05); }
+  .form-section-title { font-family:var(--font-display); font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; margin-top:28px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .form-section-title:first-child { margin-top:0; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { margin-bottom:16px; }
+  label { display:block; font-size:0.8rem; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  label .required { color:var(--gold); margin-left:2px; }
+  input, select, textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:8px; font-family:var(--font-body); font-size:0.9rem; color:var(--navy); background:var(--white); transition:border-color 0.2s,box-shadow 0.2s; outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(245,166,35,0.12); }
+  input::placeholder, textarea::placeholder { color:#B0B8C4; }
+  textarea { resize:vertical; min-height:80px; }
+  .input-hint { font-size:0.75rem; color:var(--slate); margin-top:4px; }
+  .ghana-card-field { position:relative; }
+  .ghana-card-field input { padding-left:48px; }
+  .ghana-card-badge { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:1.2rem; }
+  .checkbox-group { display:flex; align-items:flex-start; gap:10px; margin-top:8px; }
+  .checkbox-group input[type="checkbox"] { width:16px; height:16px; margin-top:2px; flex-shrink:0; }
+  .checkbox-group label { font-size:0.82rem; font-weight:400; color:var(--slate); margin-bottom:0; }
+  .checkbox-group a { color:var(--gold); text-decoration:none; font-weight:600; }
+  .submit-btn { width:100%; padding:15px; background:var(--navy); color:var(--white); border:none; border-radius:10px; font-family:var(--font-display); font-size:1rem; font-weight:700; cursor:pointer; margin-top:24px; transition:all 0.2s; }
+  .submit-btn:hover { background:#1a2d4a; transform:translateY(-1px); box-shadow:0 6px 20px rgba(10,22,40,0.25); }
+  .success-banner { display:none; background:linear-gradient(135deg,#0A1628 0%,#1a3a5c 100%); color:white; border-radius:14px; padding:36px; text-align:center; margin-top:20px; }
+  .success-banner.show { display:block; }
+  .success-icon { font-size:3rem; margin-bottom:12px; }
+  .success-banner h3 { font-family:var(--font-display); font-size:1.4rem; font-weight:800; margin-bottom:8px; }
+  .success-banner p { color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.5; }
+  .tracking-id-box { background:rgba(245,166,35,0.15); border:1px solid rgba(245,166,35,0.4); border-radius:8px; padding:14px 20px; margin:16px 0; font-family:var(--font-display); font-size:1.2rem; font-weight:800; color:var(--gold); letter-spacing:2px; }
+  .field-error { font-size:0.75rem; color:var(--error); margin-top:4px; display:none; }
+  .field-error.show { display:block; }
+  input.invalid { border-color:var(--error) !important; }
+
+  /* ── TRACK ── */
+  .track-page { background:var(--grey-bg); padding:56px 5%; }
+  .track-container { max-width:720px; margin:0 auto; }
+  .track-header { margin-bottom:36px; }
+  .track-header h2 { font-family:var(--font-display); font-size:2rem; font-weight:800; letter-spacing:-0.5px; }
+  .track-header p { color:var(--slate); font-size:0.9rem; margin-top:8px; }
+  .track-input-card { background:var(--white); border-radius:14px; border:1px solid var(--border); padding:28px; box-shadow:0 4px 24px rgba(0,0,0,0.05); margin-bottom:28px; }
+  .track-input-row { display:flex; gap:12px; }
+  .track-input-row input { flex:1; }
+  .track-btn { background:var(--gold); color:var(--navy); border:none; border-radius:8px; font-family:var(--font-display); font-weight:700; font-size:0.9rem; padding:0 24px; cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+  .track-btn:hover { background:var(--gold-light); }
+  .track-result { display:none; }
+  .track-result.show { display:block; }
+  .shipment-card { background:var(--white); border-radius:14px; border:1px solid var(--border); padding:28px; box-shadow:0 4px 24px rgba(0,0,0,0.05); margin-bottom:20px; }
+  .shipment-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  .shipment-id { font-family:var(--font-display); font-size:0.8rem; font-weight:700; color:var(--slate); letter-spacing:1px; text-transform:uppercase; }
+  .shipment-name { font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:var(--navy); margin-top:3px; }
+  .status-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; font-size:0.78rem; font-weight:700; }
+  .status-badge.in-transit { background:rgba(245,166,35,0.12); color:#C07D00; }
+  .status-badge.delivered { background:rgba(34,197,94,0.12); color:#166534; }
+  .status-badge.processing { background:rgba(59,130,246,0.12); color:#1e40af; }
+  .status-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+  .route-display { display:flex; align-items:center; background:var(--grey-bg); border-radius:10px; padding:16px 20px; margin-bottom:24px; }
+  .route-city { flex:1; }
+  .route-city-label { font-size:0.72rem; font-weight:600; color:var(--slate); letter-spacing:1px; text-transform:uppercase; }
+  .route-city-name { font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--navy); margin-top:2px; }
+  .route-line { flex:2; display:flex; align-items:center; padding:0 12px; position:relative; }
+  .route-line-inner { width:100%; height:2px; background:var(--border); position:relative; }
+  .route-progress-fill { position:absolute; left:0; top:0; height:100%; background:var(--gold); border-radius:2px; transition:width 1s ease; }
+  .route-plane { position:absolute; top:50%; transform:translateY(-50%); font-size:1rem; transition:left 1s ease; }
+  .timeline { padding:4px 0; }
+  .timeline-item { display:flex; gap:16px; position:relative; padding-bottom:24px; }
+  .timeline-item:last-child { padding-bottom:0; }
+  .timeline-left { display:flex; flex-direction:column; align-items:center; width:32px; flex-shrink:0; }
+  .tl-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; position:relative; z-index:1; }
+  .tl-dot.done { background:var(--navy); color:white; }
+  .tl-dot.current { background:var(--gold); color:var(--navy); animation:pulse-dot 2s infinite; }
+  .tl-dot.pending { background:var(--border); color:var(--slate); }
+  @keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,0.4)} 50%{box-shadow:0 0 0 8px rgba(245,166,35,0)} }
+  .tl-line { width:2px; flex:1; min-height:20px; background:var(--border); margin-top:4px; }
+  .tl-line.done { background:var(--navy); }
+  .timeline-item:last-child .tl-line { display:none; }
+  .tl-content { padding-top:4px; }
+  .tl-title { font-family:var(--font-display); font-size:0.9rem; font-weight:700; color:var(--navy); }
+  .tl-title.pending { color:#B0B8C4; }
+  .tl-sub { font-size:0.78rem; color:var(--slate); margin-top:2px; }
+  .tl-sub.pending { color:#C8D0DA; }
+  .tl-time { font-size:0.72rem; color:var(--slate); margin-top:4px; }
+  .shipment-details-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid var(--border); }
+  .detail-label { font-size:0.72rem; font-weight:600; color:var(--slate); text-transform:uppercase; letter-spacing:0.8px; }
+  .detail-value { font-family:var(--font-display); font-size:0.9rem; font-weight:700; color:var(--navy); margin-top:3px; }
+  .not-found-card { display:none; background:var(--white); border-radius:14px; border:1px solid var(--border); padding:40px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,0.05); }
+  .not-found-card.show { display:block; }
+  .not-found-card .icon { font-size:2.5rem; margin-bottom:12px; }
+  .not-found-card h3 { font-family:var(--font-display); font-weight:800; font-size:1.1rem; margin-bottom:8px; }
+  .not-found-card p { font-size:0.85rem; color:var(--slate); }
+  .demo-ids { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .demo-id-chip { padding:5px 12px; border-radius:20px; background:var(--grey-bg); border:1px solid var(--border); font-size:0.78rem; font-weight:600; font-family:var(--font-display); color:var(--navy); cursor:pointer; transition:all 0.15s; }
+  .demo-id-chip:hover { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+
+  /* ── ADMIN DASHBOARD ── */
+  .admin-page { background:#0f172a; min-height:100vh; padding-top:64px; }
+  .admin-login { display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 64px); padding:40px 5%; }
+  .login-card { background:#1e293b; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:40px; width:100%; max-width:400px; }
+  .login-card h2 { font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:white; margin-bottom:8px; }
+  .login-card p { font-size:0.85rem; color:rgba(255,255,255,0.45); margin-bottom:28px; }
+  .login-card label { color:rgba(255,255,255,0.7); }
+  .login-card input { background:#0f172a; border-color:rgba(255,255,255,0.12); color:white; }
+  .login-card input:focus { border-color:var(--gold); }
+  .login-card input::placeholder { color:rgba(255,255,255,0.25); }
+  .login-btn { width:100%; padding:13px; background:var(--gold); color:var(--navy); border:none; border-radius:8px; font-family:var(--font-display); font-weight:700; font-size:0.95rem; cursor:pointer; margin-top:20px; transition:all 0.2s; }
+  .login-btn:hover { background:var(--gold-light); }
+  .login-hint { font-size:0.75rem; color:rgba(255,255,255,0.3); text-align:center; margin-top:16px; }
+
+  .admin-dashboard { display:none; padding:28px 3%; }
+  .admin-dashboard.show { display:block; }
+
+  /* Top bar */
+  .dash-topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+  .dash-topbar h1 { font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:white; }
+  .dash-topbar p { font-size:0.82rem; color:rgba(255,255,255,0.4); margin-top:2px; }
+  .dash-actions { display:flex; gap:10px; align-items:center; }
+  .dash-refresh { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); border-radius:7px; padding:8px 16px; font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:var(--font-body); }
+  .dash-refresh:hover { background:rgba(255,255,255,0.1); }
+  .live-pill { display:flex; align-items:center; gap:6px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); border-radius:20px; padding:6px 12px; font-size:0.75rem; font-weight:700; color:#4ade80; }
+  .live-dot { width:7px; height:7px; border-radius:50%; background:#22c55e; animation:live-pulse 1.5s infinite; }
+  @keyframes live-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* KPI cards */
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi-card { background:#1e293b; border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:20px; position:relative; overflow:hidden; }
+  .kpi-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--kpi-color,var(--gold)); }
+  .kpi-label { font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+  .kpi-value { font-family:var(--font-display); font-size:2rem; font-weight:800; color:white; }
+  .kpi-sub { font-size:0.75rem; color:rgba(255,255,255,0.35); margin-top:4px; }
+  .kpi-icon { position:absolute; top:16px; right:16px; font-size:1.5rem; opacity:0.4; }
+
+  /* Two-column layout */
+  .dash-cols { display:grid; grid-template-columns:1fr 380px; gap:18px; align-items:start; }
+  @media(max-width:900px){ .dash-cols { grid-template-columns:1fr; } }
+
+  /* Activity feed */
+  .panel { background:#1e293b; border:1px solid rgba(255,255,255,0.06); border-radius:14px; overflow:hidden; }
+  .panel-header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px 14px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .panel-header h3 { font-family:var(--font-display); font-size:0.95rem; font-weight:700; color:white; }
+  .panel-header span { font-size:0.75rem; color:rgba(255,255,255,0.35); }
+  .notif-filter { display:flex; gap:6px; padding:14px 22px 10px; flex-wrap:wrap; }
+  .filter-chip { padding:4px 12px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); background:none; color:rgba(255,255,255,0.45); font-size:0.72rem; font-weight:600; cursor:pointer; transition:all 0.15s; font-family:var(--font-body); }
+  .filter-chip.on { background:rgba(245,166,35,0.15); border-color:rgba(245,166,35,0.4); color:var(--gold); }
+  .activity-feed { max-height:520px; overflow-y:auto; }
+  .activity-feed::-webkit-scrollbar { width:4px; }
+  .activity-feed::-webkit-scrollbar-track { background:transparent; }
+  .activity-feed::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:2px; }
+  .notif-item { display:flex; gap:14px; padding:14px 22px; border-bottom:1px solid rgba(255,255,255,0.04); transition:background 0.15s; cursor:default; }
+  .notif-item:hover { background:rgba(255,255,255,0.02); }
+  .notif-item.unread { background:rgba(245,166,35,0.04); border-left:3px solid var(--gold); }
+  .notif-item.unread:hover { background:rgba(245,166,35,0.07); }
+  .notif-dot-wrap { padding-top:3px; flex-shrink:0; }
+  .ndot { width:10px; height:10px; border-radius:50%; margin-top:3px; }
+  .ndot.reg { background:#3b82f6; }
+  .ndot.track { background:#f59e0b; }
+  .ndot.ship { background:#22c55e; }
+  .ndot.alert { background:#ef4444; }
+  .ndot.login { background:#8b5cf6; }
+  .notif-body { flex:1; min-width:0; }
+  .notif-title { font-size:0.85rem; font-weight:600; color:rgba(255,255,255,0.85); line-height:1.3; }
+  .notif-meta { font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:3px; }
+  .notif-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.65rem; font-weight:700; margin-left:6px; text-transform:uppercase; }
+  .tag-reg { background:rgba(59,130,246,0.15); color:#93c5fd; }
+  .tag-track { background:rgba(245,158,11,0.15); color:#fcd34d; }
+  .tag-ship { background:rgba(34,197,94,0.15); color:#86efac; }
+  .tag-alert { background:rgba(239,68,68,0.15); color:#fca5a5; }
+  .tag-login { background:rgba(139,92,246,0.15); color:#c4b5fd; }
+
+  /* Notification bell toast */
+  .toast-container { position:fixed; top:74px; right:20px; z-index:999; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+  .toast { background:#1e293b; border:1px solid rgba(255,255,255,0.1); border-left:4px solid var(--gold); border-radius:10px; padding:14px 16px; width:300px; pointer-events:all; animation:toast-in 0.3s ease; box-shadow:0 8px 32px rgba(0,0,0,0.4); }
+  .toast.removing { animation:toast-out 0.3s ease forwards; }
+  @keyframes toast-in { from{transform:translateX(320px);opacity:0} to{transform:translateX(0);opacity:1} }
+  @keyframes toast-out { from{transform:translateX(0);opacity:1} to{transform:translateX(320px);opacity:0} }
+  .toast-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .toast-label { font-size:0.7rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1px; }
+  .toast-close { background:none; border:none; color:rgba(255,255,255,0.3); cursor:pointer; font-size:1rem; line-height:1; padding:0; }
+  .toast-close:hover { color:white; }
+  .toast-msg { font-size:0.82rem; color:rgba(255,255,255,0.75); line-height:1.4; }
+  .toast-time { font-size:0.68rem; color:rgba(255,255,255,0.25); margin-top:5px; }
+
+  /* Right panel: summary */
+  .summary-panel .panel-body { padding:16px 22px; }
+  .summary-row { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .summary-row:last-child { border-bottom:none; }
+  .summary-label { font-size:0.82rem; color:rgba(255,255,255,0.5); display:flex; align-items:center; gap:8px; }
+  .summary-label .dot { width:8px; height:8px; border-radius:50%; }
+  .summary-val { font-family:var(--font-display); font-size:1rem; font-weight:700; color:white; }
+
+  .clear-all-btn { display:block; width:calc(100% - 44px); margin:10px 22px 16px; padding:9px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:#fca5a5; border-radius:7px; font-size:0.78rem; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:var(--font-body); }
+  .clear-all-btn:hover { background:rgba(239,68,68,0.2); }
+
+  /* Footer */
+  footer { background:var(--navy); padding:32px 5%; text-align:center; border-top:1px solid rgba(255,255,255,0.06); }
+  footer p { font-size:0.8rem; color:rgba(255,255,255,0.35); }
+  footer .logo { font-size:1.1rem; margin-bottom:10px; display:block; }
+
+  @media(max-width:600px){
+    .form-row { grid-template-columns:1fr; }
+    .track-input-row { flex-direction:column; }
+    .track-btn { padding:12px; }
+    .stats-bar { flex-wrap:wrap; }
+    .stat { min-width:50%; border-bottom:1px solid rgba(255,255,255,0.07); }
+    .steps { flex-direction:column; gap:24px; }
+    .step { padding:0; }
+    .step-arrow { display:none; }
+    .nav-links button { padding:7px 9px; font-size:0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home', document.querySelectorAll('.nav-links button')[0])">
+    DEE <span>Shipping</span><sup>&amp; Logistics</sup>
+  </div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('register',this)">Register</button>
+    <button class="nav-cta" onclick="showPage('track',this)">Track Shipment</button>
+    <button class="admin-btn" onclick="showPage('admin',this)">
+      🛡 Admin
+      <span class="notif-badge hidden" id="navBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">🇬🇭 Ghana's Trusted Logistics Partner</div>
+    <h1>Shipping that <em>moves</em> with Ghana</h1>
+    <p>Fast, secure, and fully trackable — from Accra to Tamale and beyond. Register once, ship anywhere.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('register',document.querySelectorAll('.nav-links button')[1])">Create Account</button>
+      <button class="btn-outline" onclick="showPage('track',document.querySelectorAll('.nav-links button')[2])">Track a Package</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Active Customers</div></div>
+    <div class="stat"><div class="stat-num">16</div><div class="stat-label">Regions Covered</div></div>
+    <div class="stat"><div class="stat-num">99.2%</div><div class="stat-label">On-Time Delivery</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Live Tracking</div></div>
+  </div>
+  <div class="section">
+    <div class="section-label">What We Offer</div>
+    <h2>Services built for Ghanaian commerce</h2>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">📦</div><h3>Domestic Shipping</h3><p>Door-to-door delivery across all 16 regions of Ghana with real-time tracking at every stage.</p></div>
+      <div class="service-card"><div class="service-icon">✈️</div><h3>International Freight</h3><p>Import and export cargo via air and sea, cleared through Tema Port and Kotoka International.</p></div>
+      <div class="service-card"><div class="service-icon">❄️</div><h3>Cold Chain Logistics</h3><p>Temperature-controlled shipping for pharmaceuticals, fresh produce, and perishable goods.</p></div>
+      <div class="service-card"><div class="service-icon">🏢</div><h3>Warehousing</h3><p>Secure storage in Accra, Kumasi, and Takoradi with 24-hour surveillance and inventory management.</p></div>
+    </div>
+  </div>
+  <div class="hiw">
+    <div class="section-label">How It Works</div>
+    <h2>Ship in three simple steps</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>Register Your Account</h3><p>Sign up with your Ghana Card (National ID) and contact details. Verified in minutes.</p><div class="step-arrow">→</div></div>
+      <div class="step"><div class="step-num">02</div><h3>Book a Shipment</h3><p>Enter sender and recipient details, package weight, and preferred delivery speed.</p><div class="step-arrow">→</div></div>
+      <div class="step"><div class="step-num">03</div><h3>Track Live</h3><p>Get your tracking ID and follow your package from pickup to doorstep in real time.</p><div class="step-arrow">→</div></div>
+    </div>
+  </div>
+  <footer>
+    <span class="logo">DEE <span style="color:var(--gold)">Shipping</span> & Logistics</span>
+    <p>© 2025 DEE Shipping & Logistics Ltd. · Accra, Ghana · info@deeshipping.com.gh · 0800 DEE 000</p>
+  </footer>
+</div>
+
+<!-- ══ REGISTER ══ -->
+<div id="register" class="page">
+  <div class="form-page">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="section-label">New Customer</div>
+        <h2>Create your shipping account</h2>
+        <p>Register with your Ghana Card to get verified and start shipping. Takes under 3 minutes.</p>
+      </div>
+      <div class="form-card" id="regForm">
+        <div class="form-section-title">🪪 National Identity (Ghana Card)</div>
+        <div class="form-group">
+          <label>Ghana Card Number <span class="required">*</span></label>
+          <div class="ghana-card-field">
+            <span class="ghana-card-badge">🇬🇭</span>
+            <input type="text" id="ghanaCard" placeholder="GHA-000000000-0" maxlength="17" oninput="formatGhanaCard(this)" />
+          </div>
+          <div class="input-hint">Format: GHA-XXXXXXXXX-X (as printed on your National ID card)</div>
+          <div class="field-error" id="ghanaCardErr">Please enter a valid Ghana Card number (GHA-000000000-0)</div>
+        </div>
+        <div class="form-section-title">👤 Personal Information</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name <span class="required">*</span></label><input type="text" id="firstName" placeholder="e.g. Ama" /><div class="field-error" id="firstNameErr">First name is required</div></div>
+          <div class="form-group"><label>Last Name <span class="required">*</span></label><input type="text" id="lastName" placeholder="e.g. Mensah" /><div class="field-error" id="lastNameErr">Last name is required</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Date of Birth <span class="required">*</span></label><input type="date" id="dob" /><div class="field-error" id="dobErr">Date of birth is required</div></div>
+          <div class="form-group"><label>Gender <span class="required">*</span></label><select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select><div class="field-error" id="genderErr">Please select your gender</div></div>
+        </div>
+        <div class="form-section-title">📞 Contact Details</div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone Number <span class="required">*</span></label><input type="tel" id="phone" placeholder="e.g. 0244 000 000" maxlength="13" /><div class="input-hint">MTN, Vodafone, AirtelTigo accepted</div><div class="field-error" id="phoneErr">Enter a valid Ghanaian phone number</div></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="e.g. ama@email.com" /><div class="field-error" id="emailErr">Enter a valid email address</div></div>
+        </div>
+        <div class="form-section-title">🏠 Address</div>
+        <div class="form-row">
+          <div class="form-group"><label>Region <span class="required">*</span></label><select id="region"><option value="">Select region</option><option>Greater Accra</option><option>Ashanti</option><option>Northern</option><option>Eastern</option><option>Central</option><option>Western</option><option>Volta</option><option>Upper East</option><option>Upper West</option><option>Brong-Ahafo</option><option>Oti</option><option>Ahafo</option><option>Bono East</option><option>North East</option><option>Savannah</option><option>Western North</option></select><div class="field-error" id="regionErr">Please select your region</div></div>
+          <div class="form-group"><label>City / Town <span class="required">*</span></label><input type="text" id="city" placeholder="e.g. Accra" /><div class="field-error" id="cityErr">City is required</div></div>
+        </div>
+        <div class="form-group"><label>Digital Address (Ghana Post GPS)</label><input type="text" id="gps" placeholder="e.g. GA-123-4567" /><div class="input-hint">Optional — helps our riders find you faster</div></div>
+        <div class="form-group"><label>Street / Landmark <span class="required">*</span></label><textarea id="street" placeholder="e.g. No. 12 Osu Oxford Street, near Koala Shopping Centre"></textarea><div class="field-error" id="streetErr">Address is required</div></div>
+        <div class="form-section-title">🔐 Account Setup</div>
+        <div class="form-row">
+          <div class="form-group"><label>Password <span class="required">*</span></label><input type="password" id="password" placeholder="At least 8 characters" /><div class="field-error" id="passwordErr">Password must be at least 8 characters</div></div>
+          <div class="form-group"><label>Confirm Password <span class="required">*</span></label><input type="password" id="confirmPassword" placeholder="Repeat password" /><div class="field-error" id="confirmPasswordErr">Passwords do not match</div></div>
+        </div>
+        <div class="checkbox-group" style="margin-top:8px">
+          <input type="checkbox" id="termsCheck" />
+          <label for="termsCheck">I agree to DEE Shipping & Logistics' <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I confirm the information I have provided matches my Ghana Card.</label>
+        </div>
+        <div class="field-error" id="termsErr" style="margin-top:6px">You must agree to the terms to continue</div>
+        <button class="submit-btn" onclick="submitRegistration()">Create My Account →</button>
+      </div>
+      <div class="success-banner" id="regSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>Account Created Successfully!</h3>
+        <p>Welcome to DEE Shipping & Logistics. Your account is now active.</p>
+        <div class="tracking-id-box" id="newCustomerId"></div>
+        <p>This is your Customer ID. Keep it safe — you'll need it to book shipments and contact support.</p>
+        <br/>
+        <button class="btn-primary" onclick="showPage('track',document.querySelectorAll('.nav-links button')[2])" style="margin-top:8px">Track a Shipment →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRACK ══ -->
+<div id="track" class="page">
+  <div class="track-page">
+    <div class="track-container">
+      <div class="track-header">
+        <div class="section-label">Live Tracking</div>
+        <h2>Where is your package?</h2>
+        <p>Enter your tracking ID to see real-time shipment status and estimated delivery.</p>
+      </div>
+      <div class="track-input-card">
+        <label style="margin-bottom:10px;display:block">Tracking ID</label>
+        <div class="track-input-row">
+          <input type="text" id="trackInput" placeholder="e.g. DEE-2025-84721" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')trackShipment()" />
+          <button class="track-btn" onclick="trackShipment()">Track →</button>
+        </div>
+        <div style="margin-top:14px">
+          <div style="font-size:0.75rem;color:var(--slate);margin-bottom:6px;font-weight:600">Try a demo tracking ID:</div>
+          <div class="demo-ids">
+            <div class="demo-id-chip" onclick="loadDemo('DEE-2025-84721')">DEE-2025-84721</div>
+            <div class="demo-id-chip" onclick="loadDemo('DEE-2025-39012')">DEE-2025-39012</div>
+            <div class="demo-id-chip" onclick="loadDemo('DEE-2025-11508')">DEE-2025-11508</div>
+          </div>
+        </div>
+      </div>
+      <div class="track-result" id="trackResult">
+        <div class="shipment-card">
+          <div class="shipment-top">
+            <div><div class="shipment-id" id="res-id"></div><div class="shipment-name" id="res-name"></div></div>
+            <div class="status-badge" id="res-status-badge"><div class="status-dot"></div><span id="res-status-text"></span></div>
+          </div>
+          <div class="route-display">
+            <div class="route-city"><div class="route-city-label">From</div><div class="route-city-name" id="res-origin"></div></div>
+            <div class="route-line"><div class="route-line-inner"><div class="route-progress-fill" id="route-fill"></div><div class="route-plane" id="route-plane">📦</div></div></div>
+            <div class="route-city" style="text-align:right"><div class="route-city-label">To</div><div class="route-city-name" id="res-dest"></div></div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+          <div class="shipment-details-grid">
+            <div class="detail-item"><div class="detail-label">Est. Delivery</div><div class="detail-value" id="res-eta"></div></div>
+            <div class="detail-item"><div class="detail-label">Weight</div><div class="detail-value" id="res-weight"></div></div>
+            <div class="detail-item"><div class="detail-label">Service Type</div><div class="detail-value" id="res-service"></div></div>
+            <div class="detail-item"><div class="detail-label">Recipient</div><div class="detail-value" id="res-recipient"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="not-found-card" id="notFound">
+        <div class="icon">🔍</div>
+        <h3>Tracking ID not found</h3>
+        <p>We couldn't find a shipment with that ID. Double-check the number or call us on <strong>0800 DEE 000</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN ══ -->
+<div id="admin" class="page">
+  <div class="admin-page">
+
+    <!-- Login gate -->
+    <div class="admin-login" id="adminLogin">
+      <div class="login-card">
+        <h2>🛡 Admin Access</h2>
+        <p>Sign in to view the DEE Shipping activity dashboard and notifications.</p>
+        <div class="form-group"><label>Admin Username</label><input type="text" id="adminUser" placeholder="admin" /></div>
+        <div class="form-group" style="margin-top:14px"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()" /></div>
+        <button class="login-btn" onclick="adminLogin()">Sign In →</button>
+        <div class="login-hint">Demo credentials: admin / dee2025</div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="admin-dashboard" id="adminDash">
+      <div class="dash-topbar">
+        <div>
+          <h1>Activity Dashboard</h1>
+          <p id="dashSubtitle">DEE Shipping & Logistics — Live Notifications</p>
+        </div>
+        <div class="dash-actions">
+          <div class="live-pill"><div class="live-dot"></div>Live</div>
+          <button class="dash-refresh" onclick="injectDemoActivity()">＋ Simulate Activity</button>
+          <button class="dash-refresh" onclick="adminLogout()" style="color:rgba(255,100,100,0.7)">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color:#3b82f6"><div class="kpi-icon">👤</div><div class="kpi-label">New Registrations Today</div><div class="kpi-value" id="kpiReg">0</div><div class="kpi-sub">Since midnight</div></div>
+        <div class="kpi-card" style="--kpi-color:#f59e0b"><div class="kpi-icon">🔍</div><div class="kpi-label">Tracking Lookups Today</div><div class="kpi-value" id="kpiTrack">0</div><div class="kpi-sub">Unique queries</div></div>
+        <div class="kpi-card" style="--kpi-color:#22c55e"><div class="kpi-icon">📦</div><div class="kpi-label">Active Shipments</div><div class="kpi-value" id="kpiShip">3</div><div class="kpi-sub">In transit right now</div></div>
+        <div class="kpi-card" style="--kpi-color:#ef4444"><div class="kpi-icon">🔔</div><div class="kpi-label">Unread Alerts</div><div class="kpi-value" id="kpiUnread">0</div><div class="kpi-sub">Require attention</div></div>
+      </div>
+
+      <div class="dash-cols">
+        <!-- Feed -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>🔔 Activity Feed</h3>
+            <span id="feedCount">0 events</span>
+          </div>
+          <div class="notif-filter">
+            <button class="filter-chip on" onclick="toggleFilter(this,'all')">All</button>
+            <button class="filter-chip" onclick="toggleFilter(this,'reg')">Registrations</button>
+            <button class="filter-chip" onclick="toggleFilter(this,'track')">Tracking</button>
+            <button class="filter-chip" onclick="toggleFilter(this,'ship')">Shipments</button>
+            <button class="filter-chip" onclick="toggleFilter(this,'alert')">Alerts</button>
+            <button class="filter-chip" onclick="toggleFilter(this,'login')">Logins</button>
+          </div>
+          <div class="activity-feed" id="activityFeed">
+            <div style="padding:40px;text-align:center;color:rgba(255,255,255,0.2);font-size:0.85rem;">No activity yet. Use "Simulate Activity" or interact with the website to see events appear here.</div>
+          </div>
+          <button class="clear-all-btn" onclick="clearFeed()">🗑 Clear All Notifications</button>
+        </div>
+
+        <!-- Summary -->
+        <div>
+          <div class="panel summary-panel" style="margin-bottom:16px">
+            <div class="panel-header"><h3>📊 Shipment Summary</h3></div>
+            <div class="panel-body">
+              <div class="summary-row"><div class="summary-label"><div class="dot" style="background:#f59e0b"></div>In Transit</div><div class="summary-val" id="sumTransit">2</div></div>
+              <div class="summary-row"><div class="summary-label"><div class="dot" style="background:#3b82f6"></div>Processing</div><div class="summary-val" id="sumProcess">1</div></div>
+              <div class="summary-row"><div class="summary-label"><div class="dot" style="background:#22c55e"></div>Delivered Today</div><div class="summary-val" id="sumDelivered">1</div></div>
+              <div class="summary-row"><div class="summary-label"><div class="dot" style="background:#ef4444"></div>Delayed / Alert</div><div class="summary-val" id="sumAlert">0</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>⚡ Quick Stats</h3></div>
+            <div class="panel-body" style="padding:16px 22px">
+              <div class="summary-row"><div class="summary-label">Total Customers</div><div class="summary-val" id="statCustomers">50,241</div></div>
+              <div class="summary-row"><div class="summary-label">Shipments This Month</div><div class="summary-val">1,847</div></div>
+              <div class="summary-row"><div class="summary-label">Avg Delivery Time</div><div class="summary-val">1.4 days</div></div>
+              <div class="summary-row"><div class="summary-label">On-Time Rate</div><div class="summary-val" style="color:#4ade80">99.2%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ══ STATE ══
+let activityLog = [];
+let kpis = { reg:0, track:0, unread:0 };
+let activeFilter = 'all';
+let adminLoggedIn = false;
+
+// ══ PAGE NAV ══
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ══ ACTIVITY SYSTEM ══
+const tagMap = { reg:'tag-reg', track:'tag-track', ship:'tag-ship', alert:'tag-alert', login:'tag-login' };
+const tagLabel = { reg:'Registration', track:'Tracking', ship:'Shipment', alert:'Alert', login:'Login' };
+const dotMap = { reg:'ndot reg', track:'ndot track', ship:'ndot ship', alert:'ndot alert', login:'ndot login' };
+
+function now() {
+  return new Date().toLocaleTimeString('en-GH', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+function pushActivity(type, title, meta, showToast=true) {
+  const entry = { id: Date.now()+Math.random(), type, title, meta, time: now(), unread: true };
+  activityLog.unshift(entry);
+  kpis.unread++;
+  if (type==='reg') { kpis.reg++; document.getElementById('kpiReg').textContent = kpis.reg; }
+  if (type==='track') { kpis.track++; document.getElementById('kpiTrack').textContent = kpis.track; }
+  document.getElementById('kpiUnread').textContent = kpis.unread;
+  updateBadge();
+  renderFeed();
+  if (showToast && adminLoggedIn) showToast_(type, title);
+}
+
+function updateBadge() {
+  const badge = document.getElementById('navBadge');
+  if (kpis.unread > 0) {
+    badge.textContent = kpis.unread > 99 ? '99+' : kpis.unread;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function renderFeed() {
+  const feed = document.getElementById('activityFeed');
+  const visible = activeFilter === 'all' ? activityLog : activityLog.filter(e => e.type === activeFilter);
+  document.getElementById('feedCount').textContent = activityLog.length + ' events';
+  if (visible.length === 0) {
+    feed.innerHTML = '<div style="padding:40px;text-align:center;color:rgba(255,255,255,0.2);font-size:0.85rem;">No events for this filter.</div>';
+    return;
+  }
+  feed.innerHTML = visible.map(e => `
+    <div class="notif-item ${e.unread?'unread':''}" onclick="markRead('${e.id}')">
+      <div class="notif-dot-wrap"><div class="${dotMap[e.type]}"></div></div>
+      <div class="notif-body">
+        <div class="notif-title">${e.title}<span class="notif-tag ${tagMap[e.type]}">${tagLabel[e.type]}</span></div>
+        <div class="notif-meta">${e.meta} · ${e.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+function markRead(id) {
+  const entry = activityLog.find(e => String(e.id) === String(id));
+  if (entry && entry.unread) {
+    entry.unread = false;
+    kpis.unread = Math.max(0, kpis.unread - 1);
+    document.getElementById('kpiUnread').textContent = kpis.unread;
+    updateBadge();
+    renderFeed();
+  }
+}
+
+function clearFeed() {
+  activityLog = [];
+  kpis.unread = 0;
+  document.getElementById('kpiUnread').textContent = 0;
+  updateBadge();
+  renderFeed();
+}
+
+function toggleFilter(btn, type) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('on'));
+  btn.classList.add('on');
+  activeFilter = type;
+  renderFeed();
+}
+
+// ══ TOAST ══
+function showToast_(type, msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `
+    <div class="toast-top">
+      <div class="toast-label">${tagLabel[type]} Alert</div>
+      <button class="toast-close" onclick="removeToast(this.parentElement.parentElement)">✕</button>
+    </div>
+    <div class="toast-msg">${msg}</div>
+    <div class="toast-time">${now()}</div>`;
+  container.appendChild(toast);
+  setTimeout(() => removeToast(toast), 6000);
+}
+
+function removeToast(el) {
+  el.classList.add('removing');
+  setTimeout(() => el.remove(), 300);
+}
+
+// ══ ADMIN LOGIN ══
+function adminLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  if (u === 'admin' && p === 'dee2025') {
+    adminLoggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDash').classList.add('show');
+    pushActivity('login','Admin signed in','admin · ' + now(), false);
+    renderFeed();
+  } else {
+    document.getElementById('adminPass').style.borderColor = 'var(--error)';
+    document.getElementById('adminPass').placeholder = 'Wrong credentials — try admin / dee2025';
+    setTimeout(()=>{ document.getElementById('adminPass').style.borderColor=''; }, 2000);
+  }
+}
+
+function adminLogout() {
+  adminLoggedIn = false;
+  document.getElementById('adminLogin').style.display = '';
+  document.getElementById('adminDash').classList.remove('show');
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+  showPage('home', document.querySelectorAll('.nav-links button')[0]);
+}
+
+// ══ SIMULATE ACTIVITY ══
+const demoEvents = [
+  () => pushActivity('reg','New registration: Kofi Agyemang','GHA-123456789-1 · Kumasi, Ashanti'),
+  () => pushActivity('reg','New registration: Abena Darko','GHA-987654321-0 · Accra, Greater Accra'),
+  () => pushActivity('track','Tracking lookup: DEE-2025-84721','IP 197.255.x.x · Accra'),
+  () => pushActivity('track','Tracking lookup: DEE-2025-11508','IP 154.120.x.x · Kumasi'),
+  () => pushActivity('ship','Shipment DEE-2025-84721 dispatched','Accra → Kumasi · Vehicle DEE-442'),
+  () => pushActivity('ship','Delivery confirmed: DEE-2025-39012','Signed by recipient · East Legon, Accra'),
+  () => pushActivity('alert','Shipment DEE-2025-55123 delayed','Weather condition on Accra–Takoradi road'),
+  () => pushActivity('alert','Failed payment attempt — order #8812','Card declined · Suspicious activity flagged'),
+  () => pushActivity('reg','New registration: Yaw Mensah','GHA-555444333-2 · Tamale, Northern'),
+  () => pushActivity('ship','Package arrived at Kumasi hub','DEE-2025-84721 · Sorted and ready for delivery'),
+  () => pushActivity('track','Bulk tracking query: 12 IDs','IP 41.66.x.x · API client'),
+  () => pushActivity('login','Staff login: driver_042','Accra Depot terminal · ' + now()),
+];
+
+let demoIdx = 0;
+function injectDemoActivity() {
+  demoEvents[demoIdx % demoEvents.length]();
+  demoIdx++;
+}
+
+// ══ GHANA CARD FORMAT ══
+function formatGhanaCard(input) {
+  let v = input.value.replace(/[^A-Z0-9]/gi,'').toUpperCase();
+  let out = '';
+  if (v.length > 0) out = v.substring(0,3);
+  if (v.length > 3) out += '-' + v.substring(3,12);
+  if (v.length > 12) out += '-' + v.substring(12,13);
+  input.value = out;
+}
+
+// ══ VALIDATION ══
+function setError(id, show) { const el=document.getElementById(id); if(el){ show?el.classList.add('show'):el.classList.remove('show'); } }
+function setInvalid(id, inv) { const el=document.getElementById(id); if(el){ inv?el.classList.add('invalid'):el.classList.remove('invalid'); } }
+function markField(inputId, errId, invalid) { setInvalid(inputId,invalid); setError(errId,invalid); return !invalid; }
+
+// ══ REGISTRATION ══
+function submitRegistration() {
+  let valid = true;
+  const gc = document.getElementById('ghanaCard').value;
+  valid = markField('ghanaCard','ghanaCardErr', !/^GHA-\d{9}-\d$/.test(gc)) && valid;
+  const fn = document.getElementById('firstName').value.trim();
+  valid = markField('firstName','firstNameErr', !fn) && valid;
+  const ln = document.getElementById('lastName').value.trim();
+  valid = markField('lastName','lastNameErr', !ln) && valid;
+  const dob = document.getElementById('dob').value;
+  valid = markField('dob','dobErr', !dob) && valid;
+  const gender = document.getElementById('gender').value;
+  valid = markField('gender','genderErr', !gender) && valid;
+  const phone = document.getElementById('phone').value.replace(/\s/g,'');
+  valid = markField('phone','phoneErr', !/^(0|\+233)[2-9]\d{8}$/.test(phone)) && valid;
+  const email = document.getElementById('email').value.trim();
+  if (email) valid = markField('email','emailErr', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && valid;
+  const region = document.getElementById('region').value;
+  valid = markField('region','regionErr', !region) && valid;
+  const city = document.getElementById('city').value.trim();
+  valid = markField('city','cityErr', !city) && valid;
+  const street = document.getElementById('street').value.trim();
+  valid = markField('street','streetErr', !street) && valid;
+  const pw = document.getElementById('password').value;
+  valid = markField('password','passwordErr', pw.length < 8) && valid;
+  const cpw = document.getElementById('confirmPassword').value;
+  valid = markField('confirmPassword','confirmPasswordErr', pw !== cpw) && valid;
+  const terms = document.getElementById('termsCheck').checked;
+  setError('termsErr', !terms); valid = valid && terms;
+
+  if (!valid) { document.querySelector('.form-card input.invalid,.form-card select.invalid,.form-card textarea.invalid')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+  const custId = 'DEE-C-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('newCustomerId').textContent = custId;
+  document.getElementById('regForm').style.display = 'none';
+  document.getElementById('regSuccess').classList.add('show');
+  window.scrollTo(0,0);
+
+  // Fire notification
+  const name = fn + ' ' + ln;
+  pushActivity('reg', `New registration: ${name}`, `${gc} · ${city}, ${region}`);
+  kpis.reg++;
+  document.getElementById('kpiReg').textContent = kpis.reg;
+  const cur = parseInt(document.getElementById('statCustomers').textContent.replace(/,/g,''));
+  document.getElementById('statCustomers').textContent = (cur+1).toLocaleString();
+}
+
+// ══ TRACKING DATA ══
+const shipments = {
+  'DEE-2025-84721': { id:'DEE-2025-84721', name:'Electronics Package (3 items)', status:'in-transit', statusLabel:'In Transit', origin:'Accra', dest:'Kumasi', progress:65, eta:'Today, 5:30 PM', weight:'4.2 kg', service:'Express (1-Day)', recipient:'K. Asante',
+    steps:[
+      {icon:'✅',title:'Order Received',sub:'DEE Hub — Accra',time:'Jun 12, 8:14 AM',state:'done'},
+      {icon:'✅',title:'Picked Up',sub:'Ring Road Central, Accra',time:'Jun 12, 10:30 AM',state:'done'},
+      {icon:'✅',title:'In Sorting Facility',sub:'Tema Processing Centre',time:'Jun 12, 1:45 PM',state:'done'},
+      {icon:'🚚',title:'In Transit to Kumasi',sub:'Vehicle DEE-442 · Accra–Kumasi Expressway',time:'Jun 13, 7:00 AM',state:'current'},
+      {icon:'📍',title:'Out for Delivery',sub:'Kumasi Central',time:'Est. Today 3 PM',state:'pending'},
+      {icon:'🏠',title:'Delivered',sub:'Recipient Address, Kumasi',time:'Est. Today 5:30 PM',state:'pending'},
+    ]},
+  'DEE-2025-39012': { id:'DEE-2025-39012', name:'Textile Goods (2 boxes)', status:'delivered', statusLabel:'Delivered', origin:'Takoradi', dest:'Accra', progress:100, eta:'Jun 11 — Delivered', weight:'12.8 kg', service:'Standard (3-Day)', recipient:'B. Owusu',
+    steps:[
+      {icon:'✅',title:'Order Received',sub:'DEE Hub — Takoradi',time:'Jun 9, 9:00 AM',state:'done'},
+      {icon:'✅',title:'Picked Up',sub:'Market Circle, Takoradi',time:'Jun 9, 11:20 AM',state:'done'},
+      {icon:'✅',title:'In Transit',sub:'En route to Accra',time:'Jun 10, 6:00 AM',state:'done'},
+      {icon:'✅',title:'Arrived at Accra Hub',sub:'North Industrial Area',time:'Jun 10, 2:15 PM',state:'done'},
+      {icon:'✅',title:'Out for Delivery',sub:'East Legon route',time:'Jun 11, 8:30 AM',state:'done'},
+      {icon:'✅',title:'Delivered',sub:'Signed by B. Owusu',time:'Jun 11, 11:48 AM',state:'done'},
+    ]},
+  'DEE-2025-11508': { id:'DEE-2025-11508', name:'Medical Supplies (Fragile)', status:'processing', statusLabel:'Processing', origin:'Accra', dest:'Tamale', progress:15, eta:'Jun 15, 2025', weight:'6.1 kg', service:'Priority Cold Chain', recipient:'Dr. A. Yakubu',
+    steps:[
+      {icon:'✅',title:'Order Received',sub:'DEE Hub — Accra',time:'Jun 13, 6:00 AM',state:'done'},
+      {icon:'🔄',title:'In Sorting & Verification',sub:'Cold Chain Processing, Tema',time:'Jun 13, 9:00 AM',state:'current'},
+      {icon:'🚛',title:'Dispatch to Northern Route',sub:'Vehicle assignment pending',time:'Est. Jun 13, 2 PM',state:'pending'},
+      {icon:'🌙',title:'Overnight Transit',sub:'Accra → Tamale Highway',time:'Est. Jun 13 night',state:'pending'},
+      {icon:'📍',title:'Out for Delivery in Tamale',sub:'Tamale Medical District',time:'Est. Jun 15, 9 AM',state:'pending'},
+      {icon:'🏥',title:'Delivered',sub:'Recipient: Dr. A. Yakubu',time:'Est. Jun 15, by noon',state:'pending'},
+    ]},
+};
+
+function loadDemo(id) { document.getElementById('trackInput').value = id; trackShipment(); }
+
+function trackShipment() {
+  const id = document.getElementById('trackInput').value.trim().toUpperCase();
+  const result = document.getElementById('trackResult');
+  const notFound = document.getElementById('notFound');
+  result.classList.remove('show'); notFound.classList.remove('show');
+  if (!id) return;
+  const data = shipments[id];
+  if (!data) { notFound.classList.add('show'); pushActivity('track',`Failed tracking lookup: ${id}`,'Not found · ' + now()); return; }
+
+  document.getElementById('res-id').textContent = data.id;
+  document.getElementById('res-name').textContent = data.name;
+  document.getElementById('res-origin').textContent = data.origin;
+  document.getElementById('res-dest').textContent = data.dest;
+  document.getElementById('res-eta').textContent = data.eta;
+  document.getElementById('res-weight').textContent = data.weight;
+  document.getElementById('res-service').textContent = data.service;
+  document.getElementById('res-recipient').textContent = data.recipient;
+  document.getElementById('res-status-text').textContent = data.statusLabel;
+  document.getElementById('res-status-badge').className = 'status-badge ' + data.status;
+
+  setTimeout(() => {
+    document.getElementById('route-fill').style.width = data.progress + '%';
+    document.getElementById('route-plane').style.left = Math.max(0, data.progress - 8) + '%';
+  }, 200);
+
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  data.steps.forEach((step, i) => {
+    const isLast = i === data.steps.length - 1;
+    const dc = step.state==='done'?'done':step.state==='current'?'current':'pending';
+    const lc = step.state==='done'?'done':'';
+    const tc = step.state==='pending'?'pending':'';
+    tl.innerHTML += `<div class="timeline-item"><div class="timeline-left"><div class="tl-dot ${dc}">${step.icon}</div>${!isLast?`<div class="tl-line ${lc}"></div>`:''}</div><div class="tl-content"><div class="tl-title ${tc}">${step.title}</div><div class="tl-sub ${tc}">${step.sub}</div><div class="tl-time">${step.time}</div></div></div>`;
+  });
+
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'start'});
+
+  pushActivity('track', `Tracking lookup: ${data.id}`, `${data.name} · ${data.origin} → ${data.dest}`);
+}
+
+document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
